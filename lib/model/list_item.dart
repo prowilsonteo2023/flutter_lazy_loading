@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// A stateless widget that displays a single list item.
+///
+/// It shows an icon, a title with the item's position, and a subtitle.
 class MyListItem extends StatelessWidget{
   final int position;
 
@@ -21,12 +24,20 @@ class MyListItem extends StatelessWidget{
 
 
 
+/// A Notifier that manages the state of the list items.
+///
+/// It starts with a predefined list of integers and allows adding more items.
 class DemoItemList extends Notifier<List<int>> {
   @override
   List<int> build() {
+    // Initialize with a dummy list of 1s.
     return [1, 1, 1, 1, 1, 1, 1, 1, 1];
   }
 
+  /// Adds [newItems] to the current state.
+  ///
+  /// This creates a new list instance to ensure the state change is detected
+  /// and listeners are notified.
   void addAll(List<int> newItems) {
     state = [...state, ...newItems];
   }

@@ -9,6 +9,7 @@ void main() {
   runApp(ProviderScope(child: MyApp()));
 }
 
+/// The root widget of the application.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -40,6 +41,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
+/// The home page of the application that displays the lazy loading list.
 class MyHomePage extends ConsumerWidget{
   final String title;
 
@@ -76,6 +78,10 @@ class MyHomePage extends ConsumerWidget{
     );
   }
 
+  /// Simulates a lazy load operation.
+  ///
+  /// Sets loading state to true, waits for 3 seconds, adds new items to the list,
+  /// and then sets loading state to false.
   Future<void> _loadMoreItem(BuildContext context, WidgetRef ref) async{
     ref.read(loadingState.notifier).set(true);
     await Future.delayed(const Duration(seconds: 3));
